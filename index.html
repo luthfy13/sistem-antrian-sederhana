@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Antrian — Klinik Gigi</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🦷 Klinik Dokter Gigi</h1>
+        <p class="subtitle">Daftar antrian online</p>
+
+        <!-- Nomor antrian yang sedang dipanggil -->
+        <div class="card" id="display-antrian">
+            <p class="nomor-label">Sedang Dipanggil</p>
+            <div class="nomor-besar" id="nomor-dipanggil">—</div>
+            <p class="nomor-label" id="info-menunggu">Memuat data antrian...</p>
+        </div>
+
+        <!-- Nomor antrian pasien setelah daftar -->
+        <div class="card" id="card-nomor-saya" style="display:none;">
+            <p class="nomor-label">Nomor Antrian Anda</p>
+            <div class="nomor-besar" id="nomor-saya" style="color:#34a853;">—</div>
+            <p class="nomor-label" id="posisi-saya"></p>
+        </div>
+
+        <!-- Form pendaftaran -->
+        <div class="card" id="card-form">
+            <h2 style="margin-bottom:16px; font-size:1.1rem;">Isi Form Pendaftaran</h2>
+            <div id="alert-form" class="alert"></div>
+            <form id="form-daftar">
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+                </div>
+                <div class="form-group">
+                    <label for="no_hp">Nomor HP</label>
+                    <input type="tel" id="no_hp" placeholder="Contoh: 08123456789" required>
+                </div>
+                <div class="form-group">
+                    <label for="keluhan">Keluhan / Keperluan</label>
+                    <textarea id="keluhan" placeholder="Ceritakan keluhan Anda..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Ambil Nomor Antrian</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/pasien.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resepsionis — Klinik Gigi</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <!-- Login -->
+    <div class="login-wrapper" id="section-login">
+        <div class="login-card">
+            <h1 style="margin-bottom:8px;">🦷 Klinik Gigi</h1>
+            <p class="subtitle">Login Resepsionis</p>
+            <div id="alert-login" class="alert"></div>
+            <form id="form-login">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="Username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="container" id="section-dashboard" style="display:none;">
+        <h1>🦷 Panel Resepsionis</h1>
+        <p class="subtitle" id="info-user"></p>
+
+        <div id="alert-dashboard" class="alert"></div>
+
+        <!-- QR Code -->
+        <div class="card" style="text-align:center;">
+            <p style="font-weight:600; margin-bottom:12px;">QR Code Pendaftaran Pasien</p>
+            <div id="qrcode" style="display:inline-block;"></div>
+            <p style="font-size:0.8rem; color:#888; margin-top:8px;">
+                Pasien scan QR ini untuk daftar antrian
+            </p>
+        </div>
+
+        <!-- Kontrol -->
+        <div class="card" style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-warning" id="btn-refresh" style="width:auto; flex:1;">
+                🔄 Refresh
+            </button>
+            <button class="btn btn-danger" id="btn-reset" style="width:auto; flex:1;">
+                🗑 Reset Antrian Hari Ini
+            </button>
+            <button class="btn btn-secondary" id="btn-logout" style="width:auto; flex:1;">
+                Logout
+            </button>
+        </div>
+
+        <!-- Tabel antrian -->
+        <div class="card" style="overflow-x:auto;">
+            <p style="font-weight:600; margin-bottom:12px;">
+                Daftar Antrian Hari Ini
+                <span id="badge-total" style="color:#1a73e8;"></span>
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama</th>
+                        <th>Keluhan</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tabel-antrian">
+                    <tr><td colspan="5" style="text-align:center; color:#888;">Memuat...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="assets/resepsionis.js"></script>
+</body>
+</html>
